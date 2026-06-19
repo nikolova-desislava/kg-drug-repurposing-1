@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+pyyaml
+tqdm
+networkx
+torch
+pykeen
+torch-geometric
