@@ -26,22 +26,10 @@ Together, these columns store both the graph structure and the biomedical meanin
 
 The graph contains several biomedical node types, including drugs, diseases, gene/proteins, anatomy, biological processes, molecular functions, cellular components, pathways, exposures, and effects/phenotypes.
 
-## Relation types
+## Relation Types and Project Relevance
 
-The graph contains relation types such as indication, contraindication, off-label use, target, side effect, associated with, phenotype present, expression present, and protein-protein interaction.
+PrimeKG contains 18 different relation types in the `display_relation` column. These relations describe different biomedical connections between entities. Some relations describe biological context, such as `ppi` between gene/protein nodes, `associated with` between genes/proteins and diseases, `interacts with` between genes/proteins and biological processes, and `expression present` or `expression absent` between genes/proteins and anatomy nodes. Other relations are more directly related to drugs, such as `target`, `enzyme`, `transporter`, `carrier`, `side effect`, `synergistic interaction`, `indication`, `contraindication`, and `off-label use`.
 
-## Drug-disease relations
+For this project, the most important relations are the drug-disease relations: `indication`, `contraindication`, and `off-label use`. The `indication` relation is used as the main target relation for link prediction because it represents known drug-disease treatment links. The aim of the project is to predict and rank missing or plausible new drug-disease indication links, which directly matches the drug repurposing task. The `contraindication` relation is not treated as a positive treatment link, because it represents cases where a drug should not be used for a disease or condition. Instead, it will be useful later as part of a rule-based safety filter: if a predicted drug-disease candidate is already known as contraindicated, it should be removed or penalized. The `off-label use` relation is also relevant because it describes drug use outside the main indication setting, but in this project it is kept as optional additional evidence rather than the main prediction target.
 
-For this project, the most important relations are the drug-disease relations. The raw graph contains 85,262 drug-disease edges. These consist of:
-
-- contraindication: 61,350 edges
-- indication: 18,776 edges
-- off-label use: 5,136 edges
-
-Because PrimeKG stores many relations in both directions, the number of unique canonical drug-disease indication pairs is expected to be approximately half of the raw indication edge count.
-
-The `indication` relation is used as the main positive relation for drug-disease link prediction. The goal is to hide some known indication links during training and evaluate whether the model can rank them highly as plausible drug repurposing candidates.
-
-The `contraindication` relation is not used as a positive treatment relation. Instead, it is useful for the later rule-based safety filter, because a candidate drug-disease prediction should be removed or penalized if the same pair is known as contraindicated.
-
-The `off-label use` relation is kept as optional additional evidence. It may be discussed separately because it represents medically relevant drug-disease usage, but it is not the main target relation in the first version of the project.
+The remaining relation types are not predicted directly in the first version of the project. However, they are still useful because they provide biomedical context around drugs and diseases. For example, drug-target, gene-disease, protein-protein interaction, phenotype, pathway, and anatomy relations can help embedding models or graph neural networks learn richer representations of drugs and diseases. Therefore, the project uses `indication` as the target relation to predict, while the other relations provide context for learning better graph-based representations.
