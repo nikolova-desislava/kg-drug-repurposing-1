@@ -1,0 +1,153 @@
+Rows / edges: 8,100,498
+Columns: ['relation', 'display_relation', 'x_index', 'x_id', 'x_type', 'x_name', 'x_source', 'y_index', 'y_id', 'y_type', 'y_name', 'y_source']
+
+Node types on x side:
+x_type
+drug                  2805696
+gene/protein          2631229
+anatomy               1566154
+disease                341244
+effect/phenotype       257096
+biological_process     252202
+molecular_function      96723
+cellular_component      93102
+pathway                 47716
+exposure                 9336
+Name: count, dtype: int64
+
+Node types on y side:
+y_type
+drug                  2805696
+gene/protein          2631229
+anatomy               1566154
+disease                341244
+effect/phenotype       257096
+biological_process     252202
+molecular_function      96723
+cellular_component      93102
+pathway                 47716
+exposure                 9336
+Name: count, dtype: int64
+
+Relations:
+display_relation
+expression present         3036406
+synergistic interaction    2672628
+interacts with              686550
+ppi                         642150
+phenotype present           300634
+parent-child                281744
+associated with             167482
+side effect                 129568
+contraindication             61350
+expression absent            39774
+target                       32760
+indication                   18776
+enzyme                       10634
+transporter                   6184
+off-label use                 5136
+linked to                     4608
+phenotype absent              2386
+carrier                       1728
+Name: count, dtype: int64
+
+Relation + node-type schema:
+                x_type         display_relation              y_type    count
+23                drug  synergistic interaction                drug  2672628
+1              anatomy       expression present        gene/protein  1518203
+42        gene/protein       expression present             anatomy  1518203
+48        gene/protein                      ppi        gene/protein   642150
+16             disease        phenotype present    effect/phenotype   150317
+29    effect/phenotype        phenotype present             disease   150317
+43        gene/protein           interacts with  biological_process   144805
+4   biological_process           interacts with        gene/protein   144805
+5   biological_process             parent-child  biological_process   105772
+7   cellular_component           interacts with        gene/protein    83402
+44        gene/protein           interacts with  cellular_component    83402
+37        gene/protein          associated with             disease    80411
+9              disease          associated with        gene/protein    80411
+46        gene/protein           interacts with  molecular_function    69530
+52  molecular_function           interacts with        gene/protein    69530
+30    effect/phenotype              side effect                drug    64784
+22                drug              side effect    effect/phenotype    64784
+14             disease             parent-child             disease    64388
+47        gene/protein           interacts with             pathway    42646
+54             pathway           interacts with        gene/protein    42646
+27    effect/phenotype             parent-child    effect/phenotype    37472
+18                drug         contraindication             disease    30675
+10             disease         contraindication                drug    30675
+2              anatomy             parent-child             anatomy    28064
+53  molecular_function             parent-child  molecular_function    27148
+41        gene/protein        expression absent             anatomy    19887
+0              anatomy        expression absent        gene/protein    19887
+24                drug                   target        gene/protein    16380
+49        gene/protein                   target                drug    16380
+8   cellular_component             parent-child  cellular_component     9690
+11             disease               indication                drug     9388
+20                drug               indication             disease     9388
+40        gene/protein                   enzyme                drug     5317
+19                drug                   enzyme        gene/protein     5317
+55             pathway             parent-child             pathway     5070
+36            exposure             parent-child            exposure     4140
+38        gene/protein          associated with    effect/phenotype     3330
+26    effect/phenotype          associated with        gene/protein     3330
+25                drug              transporter        gene/protein     3092
+50        gene/protein              transporter                drug     3092
+13             disease            off-label use                drug     2568
+21                drug            off-label use             disease     2568
+12             disease                linked to            exposure     2304
+35            exposure                linked to             disease     2304
+31            exposure           interacts with  biological_process     1625
+3   biological_process           interacts with            exposure     1625
+45        gene/protein           interacts with            exposure     1212
+33            exposure           interacts with        gene/protein     1212
+15             disease         phenotype absent    effect/phenotype     1193
+28    effect/phenotype         phenotype absent             disease     1193
+39        gene/protein                  carrier                drug      864
+17                drug                  carrier        gene/protein      864
+51  molecular_function           interacts with            exposure       45
+34            exposure           interacts with  molecular_function       45
+6   cellular_component           interacts with            exposure       10
+32            exposure           interacts with  cellular_component       10
+
+Drug-disease edges: 85,262
+
+Drug-disease relations:
+display_relation
+contraindication    61350
+indication          18776
+off-label use        5136
+Name: count, dtype: int64
+
+Example drug-disease edges:
+                    x_name x_type  display_relation                 y_name   y_type
+346728          Rotigotine   drug  contraindication  hypertensive disorder  disease
+346729          Rotigotine   drug  contraindication           hypertension  disease
+346730          Fosinopril   drug        indication  hypertensive disorder  disease
+346731          Fosinopril   drug        indication           hypertension  disease
+346732  Estradiol valerate   drug  contraindication  hypertensive disorder  disease
+346733  Estradiol valerate   drug  contraindication           hypertension  disease
+346734     Phenazopyridine   drug  contraindication  hypertensive disorder  disease
+346735     Phenazopyridine   drug  contraindication           hypertension  disease
+346736          Synephrine   drug  contraindication  hypertensive disorder  disease
+346737          Synephrine   drug  contraindication           hypertension  disease
+346738         Venlafaxine   drug  contraindication  hypertensive disorder  disease
+346739         Venlafaxine   drug  contraindication           hypertension  disease
+346740      Desvenlafaxine   drug  contraindication  hypertensive disorder  disease
+346741      Desvenlafaxine   drug  contraindication           hypertension  disease
+346742         Guaifenesin   drug  contraindication  hypertensive disorder  disease
+346743         Guaifenesin   drug  contraindication           hypertension  disease
+346744         Milnacipran   drug  contraindication  hypertensive disorder  disease
+346745         Milnacipran   drug  contraindication           hypertension  disease
+346746    Phenyltoloxamine   drug  contraindication  hypertensive disorder  disease
+346747    Phenyltoloxamine   drug  contraindication           hypertension  disease
+346748          Mepyramine   drug  contraindication  hypertensive disorder  disease
+346749          Mepyramine   drug  contraindication           hypertension  disease
+346750      Tripelennamine   drug  contraindication  hypertensive disorder  disease
+346751      Tripelennamine   drug  contraindication           hypertension  disease
+346752       Methapyrilene   drug  contraindication  hypertensive disorder  disease
+346753       Methapyrilene   drug  contraindication           hypertension  disease
+346754          Antazoline   drug  contraindication  hypertensive disorder  disease
+346755          Antazoline   drug  contraindication           hypertension  disease
+346756   Polyvinyl alcohol   drug  contraindication  hypertensive disorder  disease
+346757   Polyvinyl alcohol   drug  contraindication           hypertension  disease
