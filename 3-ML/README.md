@@ -28,3 +28,25 @@ indications. The script also checks that no triple occurs in more than one
 split.
 
 No embedding model is trained in this step.
+
+## Step 2: Train TransE
+
+Run:
+
+```bash
+python 3-ML/01_train_transe.py
+```
+
+The script loads the three prepared triple files, trains TransE with seed 40,
+and evaluates it on the test indications using filtered ranking metrics.
+
+The small training configuration is stored in `config.yaml`.
+
+Outputs:
+
+```text
+models/kge/transe/
+data/outputs/transe_metrics.json
+```
+
+The reported metrics are MRR and Hits@1, Hits@3, and Hits@10.

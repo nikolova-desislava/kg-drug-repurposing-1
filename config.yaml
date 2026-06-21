@@ -21,6 +21,8 @@ paths:
   kge_train: data/processed/kge_train.tsv
   kge_valid: data/processed/kge_valid.tsv
   kge_test: data/processed/kge_test.tsv
+  transe_model_dir: models/kge/transe
+  transe_metrics: data/outputs/transe_metrics.json
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json
@@ -127,3 +129,9 @@ negative_sampling:
   exclude_known_indications: true
   exclude_contraindications: true
   exclude_off_label_uses: true
+
+kge:
+  embedding_dim: 64
+  epochs: 10
+  batch_size: 4096
+  learning_rate: 0.001
