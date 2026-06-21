@@ -157,3 +157,32 @@ These two steps provide evidence mainly for:
   reduction.
 
 Embeddings and GNN training are not performed in these scripts.
+
+## Validation Before Splitting
+
+Script:
+
+```text
+2-construction/04_validate_artifacts.py
+```
+
+Run:
+
+```bash
+python 2-construction/04_validate_artifacts.py
+```
+
+The script checks that:
+
+- node and entity IDs are unique;
+- canonical facts are not duplicated;
+- every edge endpoint exists in the node table;
+- the triple and edge files contain the same number of facts;
+- entity and relation mappings have the expected sizes;
+- relation directions match `config.yaml`;
+- the indication count matches the construction report.
+
+The filename starts with `04` because Step 3 is reserved for creating the
+train, validation, and test splits. Validation can already be run now against
+the construction outputs, and it will also remain useful after Step 3 is
+implemented.
