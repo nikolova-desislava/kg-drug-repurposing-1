@@ -39,6 +39,8 @@ python 3-ML/01_train_transe.py
 
 The script loads the three prepared triple files, trains TransE with seed 40,
 and evaluates it on the test indications using filtered ranking metrics.
+Training allows up to 30 epochs and uses validation-based early stopping. In
+the current run, the best validation checkpoint occurred at epoch 16.
 
 The small training configuration is stored in `config.yaml`.
 
@@ -50,3 +52,42 @@ data/outputs/transe_metrics.json
 ```
 
 The reported metrics are MRR and Hits@1, Hits@3, and Hits@10.
+
+## Step 3: Evaluate TransE for Drug Ranking
+
+Run:
+
+```bash
+python 3-ML/02_evaluate_transe.py
+```
+
+This evaluation matches the project service: for each test disease, it ranks
+only drug entities and filters other known indications.
+
+Outputs:
+
+```text
+data/outputs/transe_drug_ranking_metrics.json
+data/outputs/transe_test_ranks.csv
+```
+
+## Step 4: Train and Evaluate ComplEx
+
+Run:
+
+```bash
+python 3-ML/03_train_complex.py
+python 3-ML/04_evaluate_complex.py
+```
+
+ComplEx uses the same triples, seed, embedding size, epochs, optimizer, and
+drug-only evaluation as TransE.
+
+Outputs:
+
+```text
+models/kge/complex/
+data/outputs/complex_metrics.json
+data/outputs/complex_drug_ranking_metrics.json
+data/outputs/complex_test_ranks.csv
+```

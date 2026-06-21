@@ -10,3 +10,7 @@ data/processed/*
 !data/processed/.gitkeep
 data/outputs/*
 !data/outputs/.gitkeep
+
+# trained models
+models/kge/*
+models/gnn/*

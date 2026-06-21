@@ -23,6 +23,12 @@ paths:
   kge_test: data/processed/kge_test.tsv
   transe_model_dir: models/kge/transe
   transe_metrics: data/outputs/transe_metrics.json
+  transe_drug_metrics: data/outputs/transe_drug_ranking_metrics.json
+  transe_test_ranks: data/outputs/transe_test_ranks.csv
+  complex_model_dir: models/kge/complex
+  complex_metrics: data/outputs/complex_metrics.json
+  complex_drug_metrics: data/outputs/complex_drug_ranking_metrics.json
+  complex_test_ranks: data/outputs/complex_test_ranks.csv
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json
@@ -132,6 +138,6 @@ negative_sampling:
 
 kge:
   embedding_dim: 64
-  epochs: 10
+  epochs: 30
   batch_size: 4096
   learning_rate: 0.001
