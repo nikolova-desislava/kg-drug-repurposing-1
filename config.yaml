@@ -18,6 +18,9 @@ paths:
   indication_valid: data/processed/indication_valid.csv
   indication_test: data/processed/indication_test.csv
   training_graph_edges: data/processed/training_graph_edges.csv
+  kge_train: data/processed/kge_train.tsv
+  kge_valid: data/processed/kge_valid.tsv
+  kge_test: data/processed/kge_test.tsv
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json
