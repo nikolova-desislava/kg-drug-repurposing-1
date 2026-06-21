@@ -91,3 +91,21 @@ data/outputs/complex_metrics.json
 data/outputs/complex_drug_ranking_metrics.json
 data/outputs/complex_test_ranks.csv
 ```
+
+## Step 5: Build HeteroData
+
+Run:
+
+```bash
+python 3-ML/05_build_heterodata.py
+```
+
+This creates a `torch_geometric.data.HeteroData` object from the node table,
+the training graph, and the three indication split files.
+
+Outputs:
+
+```text
+data/processed/heterodata.pt
+data/outputs/heterodata_summary.json
+```

@@ -29,6 +29,8 @@ paths:
   complex_metrics: data/outputs/complex_metrics.json
   complex_drug_metrics: data/outputs/complex_drug_ranking_metrics.json
   complex_test_ranks: data/outputs/complex_test_ranks.csv
+  heterodata: data/processed/heterodata.pt
+  heterodata_summary: data/outputs/heterodata_summary.json
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json
