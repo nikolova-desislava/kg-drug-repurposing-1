@@ -14,6 +14,10 @@ paths:
   entity_mapping: data/processed/entity_to_id.json
   relation_mapping: data/processed/relation_to_id.json
   label_conflicts: data/processed/drug_disease_label_conflicts.csv
+  indication_train: data/processed/indication_train.csv
+  indication_valid: data/processed/indication_valid.csv
+  indication_test: data/processed/indication_test.csv
+  training_graph_edges: data/processed/training_graph_edges.csv
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json

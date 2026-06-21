@@ -146,19 +146,61 @@ This is the representation intended for knowledge graph embedding models.
 The generated files under `data/processed/` and `data/outputs/` are ignored by
 Git because they can be recreated from the raw dataset and `config.yaml`.
 
-## Learning Outcomes
+## Step 3: Create the Prediction Splits
 
-These two steps provide evidence mainly for:
+Script:
 
-- LO5: designing the KG architecture and representations;
-- LO7: applying a system to create a KG;
-- LO4: representing the same KG as tables and triples;
-- LO6: partially, through chunked processing and task-specific graph
-  reduction.
+```text
+2-construction/03_create_splits.py
+```
 
-Embeddings and GNN training are not performed in these scripts.
+Run:
 
-## Validation Before Splitting
+```bash
+python 2-construction/03_create_splits.py
+```
+
+The script extracts the 9,388 canonical indication edges and divides them
+into one fixed benchmark:
+
+```text
+7,510 training edges
+939 validation edges
+939 test edges
+```
+
+It uses random seed `40` from `config.yaml`.
+
+Before random assignment, the script keeps two kinds of edges in training:
+
+- indication pairs that also have another drug–disease label;
+- enough edges to ensure every indication drug and disease appears in the
+  training set.
+
+The remaining edges are shuffled and used to fill the requested 80/10/10
+split. This creates a transductive benchmark: validation and test edges are
+unseen links, but their drugs and diseases are not completely unknown to the
+models.
+
+The script also creates `training_graph_edges.csv`. This graph contains all
+context relations and only the training indications. Validation and test
+indications are removed so the GNN cannot see the answers during message
+passing.
+
+Generated files:
+
+```text
+data/processed/indication_train.csv
+data/processed/indication_valid.csv
+data/processed/indication_test.csv
+data/processed/training_graph_edges.csv
+data/outputs/split_report.json
+```
+
+Negative examples are not generated here. The embedding and GNN training
+steps will generate type-constrained negatives according to `config.yaml`.
+
+## Step 4: Validate the Artifacts
 
 Script:
 
@@ -181,8 +223,19 @@ The script checks that:
 - entity and relation mappings have the expected sizes;
 - relation directions match `config.yaml`;
 - the indication count matches the construction report.
+- train, validation, and test sets do not overlap;
+- together, the splits contain every indication;
+- all validation and test entities occur in training;
+- the GNN training graph contains only training indications.
 
-The filename starts with `04` because Step 3 is reserved for creating the
-train, validation, and test splits. Validation can already be run now against
-the construction outputs, and it will also remain useful after Step 3 is
-implemented.
+## Learning Outcomes
+
+These construction steps provide evidence mainly for:
+
+- LO5: designing the KG architecture and prediction benchmark;
+- LO7: applying a system to create a KG;
+- LO4: representing the same KG as tables and triples;
+- LO6: partially, through chunked processing, graph reduction, and a
+  leakage-safe evaluation design.
+
+Embeddings and GNN training are not performed in these scripts.
