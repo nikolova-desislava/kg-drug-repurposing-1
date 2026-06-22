@@ -103,9 +103,52 @@ python 3-ML/05_build_heterodata.py
 This creates a `torch_geometric.data.HeteroData` object from the node table,
 the training graph, and the three indication split files.
 
+Each canonical relation receives an explicit reverse relation for GNN message
+passing. Reverse validation and test indication edges are not added. The
+script asserts that the forward and reverse indication message-passing edges
+contain only the training split.
+
 Outputs:
 
 ```text
 data/processed/heterodata.pt
 data/outputs/heterodata_summary.json
+```
+
+## Step 6: Train the Heterogeneous GNN
+
+Run:
+
+```bash
+python 3-ML/06_train_hetero_gnn.py
+```
+
+The baseline uses trainable node embeddings, two GraphSAGE layers, and a
+dot-product decoder. Negative samples exclude known indications,
+contraindications, and off-label uses. Validation loss is used for early
+stopping; test indications are not used during training.
+
+Outputs:
+
+```text
+models/gnn/hetero_gnn.pt
+data/outputs/gnn_training_metrics.json
+```
+
+## Step 7: Evaluate the GNN
+
+Run:
+
+```bash
+python 3-ML/07_evaluate_hetero_gnn.py
+```
+
+This ranks all drugs for every test disease and filters other known
+indications. It reports the same ranking metrics used for TransE and ComplEx.
+
+Outputs:
+
+```text
+data/outputs/gnn_drug_ranking_metrics.json
+data/outputs/gnn_test_ranks.csv
 ```

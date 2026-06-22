@@ -1,4 +1,4 @@
-"""Build a simple PyTorch Geometric HeteroData object."""
+"""Build the leakage-safe PyTorch Geometric graph used by the GNN."""
 
 import json
 import re
@@ -12,6 +12,10 @@ from torch_geometric.data import HeteroData
 
 def clean_name(value):
     return re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
+
+
+def edge_pairs(edge_index):
+    return set(map(tuple, edge_index.t().tolist()))
 
 
 def main():
@@ -50,6 +54,9 @@ def main():
         dst = [local_id[target_type][i] for i in group["target_primekg_id"]]
         edge_index = torch.tensor([src, dst], dtype=torch.long)
         data[source_type, relation, target_type].edge_index = edge_index
+        data[
+            target_type, f"rev_{relation}", source_type
+        ].edge_index = edge_index.flip(0)
 
     target_store = data["drug", "indication", "disease"]
     for name, frame in [("train", train), ("val", valid), ("test", test)]:
@@ -62,6 +69,21 @@ def main():
             f"{name}_edge_label",
             torch.ones(edge_label_index.shape[1], dtype=torch.float),
         )
+
+    train_pairs = edge_pairs(target_store.train_edge_label_index)
+    val_pairs = edge_pairs(target_store.val_edge_label_index)
+    test_pairs = edge_pairs(target_store.test_edge_label_index)
+    message_pairs = edge_pairs(target_store.edge_index)
+    reverse_message_pairs = edge_pairs(
+        data["disease", "rev_indication", "drug"].edge_index
+    )
+
+    if message_pairs != train_pairs:
+        raise ValueError("Message-passing indications do not match the training split")
+    if message_pairs & (val_pairs | test_pairs):
+        raise ValueError("Held-out indication found in forward message-passing edges")
+    if reverse_message_pairs != {(disease, drug) for drug, disease in train_pairs}:
+        raise ValueError("Reverse indication edges do not match the training split")
 
     Path(paths["heterodata"]).parent.mkdir(parents=True, exist_ok=True)
     Path(paths["heterodata_summary"]).parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +101,7 @@ def main():
         "train_indications": int(target_store.train_edge_label_index.shape[1]),
         "validation_indications": int(target_store.val_edge_label_index.shape[1]),
         "test_indications": int(target_store.test_edge_label_index.shape[1]),
+        "held_out_indications_in_message_passing": 0,
     }
     Path(paths["heterodata_summary"]).write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n"

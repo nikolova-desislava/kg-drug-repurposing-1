@@ -31,6 +31,10 @@ paths:
   complex_test_ranks: data/outputs/complex_test_ranks.csv
   heterodata: data/processed/heterodata.pt
   heterodata_summary: data/outputs/heterodata_summary.json
+  gnn_model: models/gnn/hetero_gnn.pt
+  gnn_training_metrics: data/outputs/gnn_training_metrics.json
+  gnn_metrics: data/outputs/gnn_drug_ranking_metrics.json
+  gnn_test_ranks: data/outputs/gnn_test_ranks.csv
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json
@@ -143,3 +147,9 @@ kge:
   epochs: 30
   batch_size: 4096
   learning_rate: 0.001
+
+gnn:
+  hidden_dim: 32
+  epochs: 30
+  learning_rate: 0.001
+  patience: 4
