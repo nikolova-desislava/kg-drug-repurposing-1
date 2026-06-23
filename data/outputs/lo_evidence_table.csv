@@ -1,0 +1,13 @@
+learning_outcome,level,evidence,repository_evidence
+LO1,higher proficiency intended,"TransE and ComplEx training, filtered drug ranking, and model comparison.",3-ML/01_train_transe.py; 3-ML/03_train_complex.py; data/outputs/model_comparison.csv
+LO2,basic proficiency,"Explicit indication, contraindication, off-label, and bounded support-path rules.",4-logic/01_apply_logic.py; data/outputs/rule_explanations.csv
+LO3,higher proficiency intended,Heterogeneous GraphSAGE with dot-product and MLP decoder comparison.,3-ML/05_build_heterodata.py; 3-ML/06_train_hetero_gnn.py; 3-ML/08_run_gnn_mlp_ablation.py
+LO4,basic proficiency,"Comparison of tabular edges, triples, PyG HeteroData, and graph-database alternatives.",data/processed/edges.csv; data/processed/triples.tsv; data/processed/heterodata.pt; reports/portfolio_evidence.md
+LO5,basic proficiency,"Designed a typed, task-specific KG architecture and shared prediction benchmark.",config.yaml; 2-construction/02_build_task_kg.py; data/outputs/construction_report.json
+LO6,basic proficiency,"Chunked construction, graph reduction, full-batch tensor processing, and bounded top-k reasoning with runtime reporting.",2-construction/02_build_task_kg.py; data/outputs/logic_runtime.csv; reports/portfolio_evidence.md
+LO7,basic proficiency,Reproducible scripts create and validate the canonical task KG from PrimeKG.,2-construction/01_inspect_primekg.py through 2-construction/04_validate_artifacts.py
+LO8,basic proficiency,Model predictions are exported as separate provenance-rich proposed KG edges.,data/outputs/evolved_candidate_edges.csv
+LO9,basic proficiency,"Drug-repurposing application with explicit safety, uncertainty, and clinical-use limitations.",5-reflection/01_ranking_service.py; reports/portfolio_evidence.md
+LO10,basic proficiency,Written comparison with financial fraud and counterparty-risk KGs.,reports/portfolio_evidence.md
+LO11,basic proficiency,CLI service resolves diseases and exports filtered drug rankings with explanations.,5-reflection/01_ranking_service.py
+LO12,basic proficiency,"Written reflection explains how KG context, ML ranking, and rule-based AI cooperate.",reports/portfolio_evidence.md

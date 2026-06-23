@@ -1,0 +1,32 @@
+{
+  "canonical_edges": 731245,
+  "drug_disease_label_conflicts": 247,
+  "node_type_counts": {
+    "disease": 9080,
+    "drug": 6681,
+    "effect/phenotype": 9456,
+    "gene/protein": 19656,
+    "pathway": 2516
+  },
+  "nodes": 47389,
+  "raw_rows": 8100498,
+  "relation_counts": {
+    "disease__phenotype_absent__effect_phenotype": 1193,
+    "disease__phenotype_present__effect_phenotype": 150317,
+    "drug__carrier__gene_protein": 864,
+    "drug__contraindication__disease": 30675,
+    "drug__enzyme__gene_protein": 5317,
+    "drug__indication__disease": 9388,
+    "drug__off_label_use__disease": 2568,
+    "drug__side_effect__effect_phenotype": 64784,
+    "drug__target__gene_protein": 16380,
+    "drug__transporter__gene_protein": 3092,
+    "gene_protein__associated_with__disease": 80411,
+    "gene_protein__interacts_with__pathway": 42646,
+    "gene_protein__ppi__gene_protein": 321075,
+    "pathway__parent_child__pathway": 2535
+  },
+  "relations": 14,
+  "retained_directional_rows": 1462490,
+  "target_indication_edges": 9388
+}

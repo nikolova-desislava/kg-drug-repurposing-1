@@ -1,0 +1,2 @@
+model,diseases,top_k_per_disease,candidates_scored_by_rules,candidates_kept,contraindications_removed,support_paths_written,runtime_seconds
+TransE,482,20,9640,9346,294,1945,6.6052937080021366

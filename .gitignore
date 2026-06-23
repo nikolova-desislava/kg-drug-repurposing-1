@@ -10,6 +10,19 @@ data/processed/*
 !data/processed/.gitkeep
 data/outputs/*
 !data/outputs/.gitkeep
+!data/outputs/construction_report.json
+!data/outputs/split_report.json
+!data/outputs/heterodata_summary.json
+!data/outputs/transe_drug_ranking_metrics.json
+!data/outputs/complex_drug_ranking_metrics.json
+!data/outputs/gnn_drug_ranking_metrics.json
+!data/outputs/gnn_mlp_drug_ranking_metrics.json
+!data/outputs/gnn_training_metrics.json
+!data/outputs/gnn_mlp_training_metrics.json
+!data/outputs/model_comparison.csv
+!data/outputs/logic_runtime.csv
+!data/outputs/final_rankings_for_disease.csv
+!data/outputs/lo_evidence_table.csv
 
 # trained models
 models/kge/*

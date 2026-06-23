@@ -1,0 +1,43 @@
+{
+  "edge_types": {
+    "disease__phenotype_absent__effect/phenotype": 1193,
+    "disease__phenotype_present__effect/phenotype": 150317,
+    "disease__rev_associated_with__gene/protein": 80411,
+    "disease__rev_contraindication__drug": 30675,
+    "disease__rev_indication__drug": 7510,
+    "disease__rev_off_label_use__drug": 2568,
+    "drug__carrier__gene/protein": 864,
+    "drug__contraindication__disease": 30675,
+    "drug__enzyme__gene/protein": 5317,
+    "drug__indication__disease": 7510,
+    "drug__off_label_use__disease": 2568,
+    "drug__side_effect__effect/phenotype": 64784,
+    "drug__target__gene/protein": 16380,
+    "drug__transporter__gene/protein": 3092,
+    "effect/phenotype__rev_phenotype_absent__disease": 1193,
+    "effect/phenotype__rev_phenotype_present__disease": 150317,
+    "effect/phenotype__rev_side_effect__drug": 64784,
+    "gene/protein__associated_with__disease": 80411,
+    "gene/protein__interacts_with__pathway": 42646,
+    "gene/protein__ppi__gene/protein": 321075,
+    "gene/protein__rev_carrier__drug": 864,
+    "gene/protein__rev_enzyme__drug": 5317,
+    "gene/protein__rev_ppi__gene/protein": 321075,
+    "gene/protein__rev_target__drug": 16380,
+    "gene/protein__rev_transporter__drug": 3092,
+    "pathway__parent_child__pathway": 2535,
+    "pathway__rev_interacts_with__gene/protein": 42646,
+    "pathway__rev_parent_child__pathway": 2535
+  },
+  "held_out_indications_in_message_passing": 0,
+  "node_types": {
+    "disease": 9080,
+    "drug": 6681,
+    "effect/phenotype": 9456,
+    "gene/protein": 19656,
+    "pathway": 2516
+  },
+  "test_indications": 939,
+  "train_indications": 7510,
+  "validation_indications": 939
+}

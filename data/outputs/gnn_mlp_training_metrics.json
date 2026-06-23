@@ -1,0 +1,5 @@
+{
+  "decoder": "mlp",
+  "best_epoch": 30,
+  "best_validation_loss": 0.16121292114257812
+}

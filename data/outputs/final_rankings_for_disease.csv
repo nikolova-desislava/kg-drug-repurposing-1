@@ -1,0 +1,11 @@
+disease_primekg_id,disease_name,rank,drug_primekg_id,drug_name,model,model_score,known_indication,contraindication,off_label_use,support_paths
+33675,asthma,1,14275,Doxorubicin,TransE,-7.368416786193848,False,False,False,enzyme: NOS2; enzyme: NQO1
+33675,asthma,2,15914,Minocycline,TransE,-7.434813022613525,False,False,False,target: NOS2; target: VEGFA; target: IL1B
+33675,asthma,3,14288,Benzylpenicillin,TransE,-7.45598840713501,False,False,False,
+33675,asthma,4,14319,Saquinavir,TransE,-7.525982856750488,False,False,False,
+33675,asthma,5,14230,Tetracycline,TransE,-7.568415641784668,False,False,False,
+33675,asthma,6,14198,Clonidine,TransE,-7.5864691734313965,False,False,False,
+33675,asthma,7,14287,Ibuprofen,TransE,-7.621003150939941,False,False,False,target: BCL2; target: PTGS1
+33675,asthma,8,14709,Gabapentin,TransE,-7.629648685455322,False,False,False,
+33675,asthma,9,14050,Prednisolone acetate,TransE,-7.660272598266602,False,False,False,
+33675,asthma,10,15893,Bleomycin,TransE,-7.662693023681641,False,False,False,

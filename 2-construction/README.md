@@ -197,8 +197,9 @@ data/processed/training_graph_edges.csv
 data/outputs/split_report.json
 ```
 
-Negative examples are not generated here. The embedding and GNN training
-steps will generate type-constrained negatives according to `config.yaml`.
+Negative examples are not generated here. The GNN applies all exclusion
+settings from `config.yaml`. The current PyKEEN baselines use PyKEEN's
+built-in sampler and read only the configured negative-to-positive ratio.
 
 ## Step 4: Validate the Artifacts
 

@@ -46,6 +46,7 @@ paths:
   evolved_candidate_edges: data/outputs/evolved_candidate_edges.csv
   logic_runtime: data/outputs/logic_runtime.csv
   disease_ranking_output: data/outputs/final_rankings_for_disease.csv
+  lo_evidence_table: data/outputs/lo_evidence_table.csv
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json
@@ -149,6 +150,8 @@ splits:
 negative_sampling:
   negatives_per_positive: 1
   type_constrained: true
+  # The exclusion flags are enforced by the custom GNN sampler. The current
+  # PyKEEN baselines only use negatives_per_positive with PyKEEN's sampler.
   exclude_known_indications: true
   exclude_contraindications: true
   exclude_off_label_uses: true

@@ -20,3 +20,17 @@ Use `--output report.json` for JSON. If a disease name is ambiguous, the
 service lists its PrimeKG IDs; select one with `--disease-id`.
 
 Outputs are research candidates and are not clinical recommendations.
+
+## Portfolio Evidence
+
+The LO1-LO12 evidence table is stored in:
+
+```text
+data/outputs/lo_evidence_table.csv
+```
+
+Short discussion notes and three example results are stored in:
+
+```text
+reports/portfolio_evidence.md
+```

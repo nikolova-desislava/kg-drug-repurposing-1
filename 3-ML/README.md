@@ -83,6 +83,11 @@ python 3-ML/04_evaluate_complex.py
 ComplEx uses the same triples, seed, embedding size, epochs, optimizer, and
 drug-only evaluation as TransE.
 
+Both PyKEEN baselines use PyKEEN's built-in negative sampler. Unlike the
+custom GNN sampler, they do not explicitly exclude contraindication and
+off-label pairs when corrupting indication triples. This should be treated as
+a limitation when interpreting the comparison.
+
 Outputs:
 
 ```text

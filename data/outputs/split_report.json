@@ -1,0 +1,9 @@
+{
+  "ambiguous_indications_forced_to_train": 211,
+  "random_seed": 40,
+  "test_indications": 939,
+  "total_indications": 9388,
+  "train_indications": 7510,
+  "training_graph_edges": 729367,
+  "validation_indications": 939
+}
