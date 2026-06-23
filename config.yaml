@@ -40,6 +40,12 @@ paths:
   gnn_mlp_metrics: data/outputs/gnn_mlp_drug_ranking_metrics.json
   gnn_mlp_test_ranks: data/outputs/gnn_mlp_test_ranks.csv
   model_comparison: data/outputs/model_comparison.csv
+  final_filtered_rankings: data/outputs/final_filtered_rankings.csv
+  removed_by_logic_filter: data/outputs/removed_by_logic_filter.csv
+  rule_explanations: data/outputs/rule_explanations.csv
+  evolved_candidate_edges: data/outputs/evolved_candidate_edges.csv
+  logic_runtime: data/outputs/logic_runtime.csv
+  disease_ranking_output: data/outputs/final_rankings_for_disease.csv
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json
@@ -158,3 +164,7 @@ gnn:
   epochs: 30
   learning_rate: 0.001
   patience: 4
+
+logic:
+  top_k: 20
+  max_support_paths: 3
