@@ -14,8 +14,9 @@ TARGET_EDGE = ("drug", "indication", "disease")
 
 
 class HeteroGNN(nn.Module):
-    def __init__(self, data, hidden_dim):
+    def __init__(self, data, hidden_dim, decoder="dot_product"):
         super().__init__()
+        self.decoder_name = decoder
         self.embeddings = nn.ModuleDict(
             {
                 node_type: nn.Embedding(data[node_type].num_nodes, hidden_dim)
@@ -29,6 +30,12 @@ class HeteroGNN(nn.Module):
             },
             aggr="sum",
         )
+        if decoder == "mlp":
+            self.mlp = nn.Sequential(
+                nn.Linear(hidden_dim * 2, hidden_dim),
+                nn.ReLU(),
+                nn.Linear(hidden_dim, 1),
+            )
         self.conv2 = HeteroConv(
             {
                 edge_type: SAGEConv((-1, -1), hidden_dim)
@@ -46,10 +53,11 @@ class HeteroGNN(nn.Module):
         x_dict = {node_type: x.relu() for node_type, x in x_dict.items()}
         return self.conv2(x_dict, edge_index_dict)
 
-    @staticmethod
-    def decode(z_dict, edge_index):
+    def decode(self, z_dict, edge_index):
         drug = z_dict["drug"][edge_index[0]]
         disease = z_dict["disease"][edge_index[1]]
+        if self.decoder_name == "mlp":
+            return self.mlp(torch.cat([drug, disease], dim=1)).squeeze(1)
         return (drug * disease).sum(dim=1)
 
 
@@ -100,7 +108,7 @@ def link_loss(model, z_dict, positive_edges, negative_edges):
     return F.binary_cross_entropy_with_logits(scores, labels)
 
 
-def main():
+def train(decoder, model_path, metrics_path):
     config = yaml.safe_load(Path("config.yaml").read_text())
     paths = config["paths"]
     settings = config["gnn"]
@@ -125,7 +133,7 @@ def main():
         generator,
     )
 
-    model = HeteroGNN(data, settings["hidden_dim"])
+    model = HeteroGNN(data, settings["hidden_dim"], decoder)
     optimizer = torch.optim.Adam(
         model.parameters(),
         lr=settings["learning_rate"],
@@ -133,7 +141,7 @@ def main():
 
     best_loss = float("inf")
     epochs_without_improvement = 0
-    Path(paths["gnn_model"]).parent.mkdir(parents=True, exist_ok=True)
+    Path(model_path).parent.mkdir(parents=True, exist_ok=True)
 
     for epoch in range(1, settings["epochs"] + 1):
         model.train()
@@ -171,21 +179,23 @@ def main():
                 {
                     "model_state_dict": model.state_dict(),
                     "hidden_dim": settings["hidden_dim"],
+                    "decoder": decoder,
                     "best_epoch": epoch,
                     "validation_loss": best_loss,
                 },
-                paths["gnn_model"],
+                model_path,
             )
         else:
             epochs_without_improvement += 1
             if epochs_without_improvement == settings["patience"]:
                 break
 
-    Path(paths["gnn_training_metrics"]).write_text(
+    Path(metrics_path).write_text(
         json.dumps(
             {
+                "decoder": decoder,
                 "best_epoch": torch.load(
-                    paths["gnn_model"],
+                    model_path,
                     weights_only=False,
                 )["best_epoch"],
                 "best_validation_loss": best_loss,
@@ -195,6 +205,16 @@ def main():
         + "\n"
     )
     print("GNN training complete")
+
+
+def main():
+    config = yaml.safe_load(Path("config.yaml").read_text())
+    paths = config["paths"]
+    train(
+        "dot_product",
+        paths["gnn_model"],
+        paths["gnn_training_metrics"],
+    )
 
 
 if __name__ == "__main__":

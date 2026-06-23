@@ -17,18 +17,22 @@ def load_training_module():
     return module
 
 
-def main():
+def evaluate(model_path, metrics_path, ranks_path):
     config = yaml.safe_load(Path("config.yaml").read_text())
     paths = config["paths"]
     training = load_training_module()
 
     data = torch.load(paths["heterodata"], weights_only=False)
     checkpoint = torch.load(
-        paths["gnn_model"],
+        model_path,
         weights_only=False,
         map_location="cpu",
     )
-    model = training.HeteroGNN(data, checkpoint["hidden_dim"])
+    model = training.HeteroGNN(
+        data,
+        checkpoint["hidden_dim"],
+        checkpoint.get("decoder", "dot_product"),
+    )
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
 
@@ -52,7 +56,17 @@ def main():
         disease_embeddings = z_dict["disease"]
 
         for drug, disease in target.test_edge_label_index.t().tolist():
-            scores = drug_embeddings @ disease_embeddings[disease]
+            candidates = torch.stack(
+                [
+                    torch.arange(data["drug"].num_nodes),
+                    torch.full(
+                        (data["drug"].num_nodes,),
+                        disease,
+                        dtype=torch.long,
+                    ),
+                ]
+            )
+            scores = model.decode(z_dict, candidates)
 
             for known_drug in known_by_disease[disease] - {drug}:
                 scores[known_drug] = float("-inf")
@@ -81,8 +95,8 @@ def main():
         "median_rank": float(ranks["rank"].median()),
     }
 
-    ranks.to_csv(paths["gnn_test_ranks"], index=False)
-    Path(paths["gnn_metrics"]).write_text(
+    ranks.to_csv(ranks_path, index=False)
+    Path(metrics_path).write_text(
         json.dumps(metrics, indent=2) + "\n"
     )
 
@@ -92,6 +106,16 @@ def main():
     print(f"  Hits@3: {metrics['hits_at_3']:.4f}")
     print(f"  Hits@10: {metrics['hits_at_10']:.4f}")
     print(f"  Median rank: {metrics['median_rank']:.0f}")
+
+
+def main():
+    config = yaml.safe_load(Path("config.yaml").read_text())
+    paths = config["paths"]
+    evaluate(
+        paths["gnn_model"],
+        paths["gnn_metrics"],
+        paths["gnn_test_ranks"],
+    )
 
 
 if __name__ == "__main__":

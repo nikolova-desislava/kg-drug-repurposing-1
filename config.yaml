@@ -35,6 +35,11 @@ paths:
   gnn_training_metrics: data/outputs/gnn_training_metrics.json
   gnn_metrics: data/outputs/gnn_drug_ranking_metrics.json
   gnn_test_ranks: data/outputs/gnn_test_ranks.csv
+  gnn_mlp_model: models/gnn/hetero_gnn_mlp.pt
+  gnn_mlp_training_metrics: data/outputs/gnn_mlp_training_metrics.json
+  gnn_mlp_metrics: data/outputs/gnn_mlp_drug_ranking_metrics.json
+  gnn_mlp_test_ranks: data/outputs/gnn_mlp_test_ranks.csv
+  model_comparison: data/outputs/model_comparison.csv
 
   construction_report: data/outputs/construction_report.json
   split_report: data/outputs/split_report.json

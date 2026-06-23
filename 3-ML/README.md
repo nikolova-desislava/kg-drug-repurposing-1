@@ -152,3 +152,33 @@ Outputs:
 data/outputs/gnn_drug_ranking_metrics.json
 data/outputs/gnn_test_ranks.csv
 ```
+
+## Step 8: Run the MLP Decoder Ablation
+
+Run:
+
+```bash
+python 3-ML/08_run_gnn_mlp_ablation.py
+```
+
+This repeats the same GNN experiment with an MLP decoder instead of a dot
+product. All other settings remain unchanged.
+
+## Step 9: Compare the Models
+
+Run:
+
+```bash
+python 3-ML/09_compare_models.py
+```
+
+This writes all available ranking results to:
+
+```text
+data/outputs/model_comparison.csv
+```
+
+Current test results show that TransE has the best MRR and Hits@10. Replacing
+the GNN dot-product decoder with an MLP improves GNN MRR from 0.0069 to
+0.0357, but it remains below TransE's 0.0446. The MLP GNN has the best median
+rank at 349.
