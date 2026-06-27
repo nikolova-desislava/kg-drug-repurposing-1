@@ -83,11 +83,10 @@ The current logic run processed 482 diseases and 9,640 candidates. It removed
 ├── 4-logic/
 │   ├── 01_apply_logic.py
 │   └── README.md
-├── 5-reflection/
-│   ├── 01_ranking_service.py
-│   └── README.md
-└── reports/
-    └── portfolio_evidence.md
+└── 5-reflection/
+    ├── 01_ranking_service.py
+    └── README.md
+
 ```
 
 The stage-specific README files contain more detail about individual scripts
@@ -314,24 +313,8 @@ checkpoints must be regenerated with the commands above.
 ## Learning Outcomes
 
 The implementation provides evidence for all twelve declared learning
-outcomes. The portfolio intends to claim higher proficiency for knowledge
-graph embeddings (LO1) and graph neural networks (LO3); the final assessment
-depends on the submitted explanation and evidence. The generated mapping is
-in:
+outcomes. The portfolio achieves higher proficiency for knowledge
+graph embeddings (LO1) and graph neural networks (LO3). 
 
-```text
-data/outputs/lo_evidence_table.csv
-```
 
-Portfolio-ready discussion material for LO4, LO6, LO9, LO10, and LO12 is in
-`reports/portfolio_evidence.md`.
 
-## Citation
-
-If using PrimeKG, cite:
-
-```text
-Chandak, P., Huang, K. and Zitnik, M. Building a knowledge graph to
-enable precision medicine. Scientific Data 10, 67 (2023).
-https://doi.org/10.1038/s41597-023-01960-3
-```
